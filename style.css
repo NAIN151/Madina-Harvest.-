@@ -1,0 +1,398 @@
+/* ============================================
+   Madia Harvest - Bangladesh
+   Started: April 2026
+   Current: 45 birds, 40 eggs/day | Location: Trishal, Mymensingh
+   Future: 100+ birds, chicken/goat/cow farming
+   ============================================ */
+
+:root {
+    --soil: #5d4037;
+    --soil-light: #8d6e63;
+    --leaf: #33691e;
+    --leaf-light: #558b2f;
+    --egg: #f5f0e1;
+    --egg-dark: #e8e0cc;
+    --warm: #fff8e1;
+    --gold: #f9a825;
+    --rust: #bf360c;
+    --dark: #212121;
+    --gray: #616161;
+    --light-gray: #f5f5f5;
+    --white: #ffffff;
+    --shadow: 0 2px 8px rgba(93,64,55,0.12);
+    --shadow-deep: 0 4px 16px rgba(93,64,55,0.18);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--egg);
+    color: var(--dark);
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--leaf);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--soil);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav {
+    background: var(--soil);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-deep);
+}
+
+.nav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.nav-logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--soil);
+    font-size: 1.1rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 6px 0;
+    position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-mobile-btn {
+    display: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--leaf);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--leaf-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-deep);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--soil);
+}
+
+.btn-gold:hover {
+    background: #f57f17;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--leaf);
+    border: 2px solid var(--leaf);
+}
+
+.btn-outline:hover {
+    background: var(--leaf);
+    color: var(--white);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-sm {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 70px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--soil);
+    margin-bottom: 8px;
+}
+
+.section-sub {
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+    border-radius: 2px;
+}
+
+
+/* ============================================
+   MADIA HARVEST LOGO
+   ============================================ */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.3px;
+}
+
+.nav-logo-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(249,168,37,0.4);
+    background: linear-gradient(135deg, var(--gold) 0%, #f57f17 100%);
+}
+
+.footer-brand .logo-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.footer-logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--gold) 0%, #f57f17 100%);
+}
+
+.footer-brand .logo-footer h3 {
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    background: var(--soil);
+    color: rgba(255,255,255,0.7);
+    padding: 50px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.footer-links h4 {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.88rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+}
+
+.footer-phone {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--soil);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 15px;
+}
+
+/* ============================================
+   PROTECTION - Disable right click on images
+   ============================================ */
+.protect-img {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--soil);
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+    }
+    .nav-links.show {
+        display: flex;
+    }
+    .nav-mobile-btn {
+        display: block;
+    }
+    .section {
+        padding: 50px 0;
+    }
+    .section-title {
+        font-size: 1.6rem;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
